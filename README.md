@@ -2,19 +2,27 @@
 
 Industrial operations and maintenance management for small factories and warehouses.
 
-Status: early development. No production deployment or commercial release.
+**Status: v0.1.0 — local, in-memory domain prototype.** Not production-ready.
+
+## Run locally
+
+Requires Node.js 22 or later. No third-party packages.
+
+```sh
+npm test
+npm run demo
+```
+
+The synthetic demo registers equipment, reports an incident, assigns a technician and resolves the incident. It prints a summary and event history.
 
 ## Product scope
 
 Equipment inventory, incident reports, preventive maintenance, shift handovers, QR asset identification, technician assignments and operational analytics.
 
-The product is independently developed using synthetic examples; do not upload employer records, credentials, proprietary code or customer data.
+Implemented: asset registration, severity classification, incident state transitions, reassignment, resolution notes, defensive snapshots, event history and status counts.
 
-## First milestone
+Limitations: no persistent storage, UI, authentication, company isolation or verified identity. Event actors are supplied labels, not authenticated users. Events are in-memory and not tamper-evident.
 
-A local operations domain prototype: register assets, report incidents, assign technicians, resolve incidents and retain an event history. Later milestones introduce durable storage, authentication, company isolation and a browser dashboard.
+See [roadmap](docs/ROADMAP.md).
 
-## Non-goals
-
-No direct machinery control, safety interlocks, ERP replacement or autonomous maintenance decisions. The software must not substitute for workplace safety procedures.
-
+The product is independently developed using synthetic examples; do not upload employer records, credentials, proprietary code or customer data. No direct machinery control, safety interlocks or autonomous maintenance decisions. Software must not substitute for workplace safety procedures.
