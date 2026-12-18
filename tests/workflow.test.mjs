@@ -35,6 +35,8 @@ function checks(create) {
   const bad=create(()=> "bad");
   rejects(()=>bad.registerAsset(asset,"operator"),"invalid clock");
   assert(bad.snapshot().assets.length===0&&bad.snapshot().events.length===0,"clock atomicity");
+  bad.close();
+  w.close();
   return passed;
 }
 test("operations domain checks",()=>{const passed=checks(createWorkflow);console.log(`${passed} checks passed`);});
